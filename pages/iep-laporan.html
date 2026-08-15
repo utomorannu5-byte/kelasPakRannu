@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Perkembangan IEP - Kelas Pak Rannu</title>
+    <!-- Library Tailwind & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="bg-amber-50/50 text-slate-700 antialiased min-h-screen flex flex-col justify-between">
+    <!-- NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-amber-100">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-100 rounded-2xl text-xl">🧩</span>
+          <span>Kelas Pak Rannu</span>
+        </a>
+        <span class="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200"> Laporan IEP Online </span>
+      </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 w-full">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="date">
+          <img src="../assets/iep.webp" alt="Laporan" class="w-40 h-40 object-contain inline-block" />
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800">Laporan Perkembangan IEP</h1>
+        <p class="text-slate-600 text-sm md:text-base mt-2 font-medium">Evaluasi Ketercapaian Indikator Program Individu Siswa Secara Berkala.</p>
+      </div>
+
+      <!-- FILTER MINGGU (siswa ditentukan otomatis dari PIN yang dimasukkan, bukan dropdown) -->
+      <div class="bg-white border border-teal-100 rounded-3xl p-6 shadow-sm mb-8 flex flex-col sm:flex-row gap-4 items-center">
+        <div class="flex items-center gap-3 flex-1 w-full">
+          <span class="p-3 bg-teal-100 rounded-2xl text-xl">📅</span>
+          <div class="w-full">
+            <label for="pilihTanggal" class="block text-xs font-extrabold uppercase text-slate-400 mb-1">Pilih Minggu Evaluasi:</label>
+            <select id="pilihTanggal" onchange="gantiTanggal(this.value)" class="w-full p-2.5 rounded-xl border-2 border-teal-600 text-teal-800 font-bold text-sm bg-teal-50/50 cursor-pointer outline-none">
+              <!-- Diisi otomatis via JS -->
+            </select>
+          </div>
+        </div>
+        <button onclick="keluarAksesSiswa()" class="w-full sm:w-auto text-xs font-bold text-slate-400 hover:text-red-600 transition px-3 py-2 whitespace-nowrap">🔓 Keluar / Ganti PIN</button>
+      </div>
+
+      <!-- LEGENDA KODE EVALUASI -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm mb-8">
+        <h3 class="text-xs font-extrabold uppercase text-teal-700 tracking-wider mb-3">📌 Legenda Kriteria Penilaian Bimbingan:</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 text-xs">
+          <div class="p-2 rounded-xl bg-slate-100 border border-slate-200 font-medium"><span class="font-extrabold block">TA (0)</span> Tahap Awal</div>
+          <div class="p-2 rounded-xl bg-red-50 border border-red-200 text-red-900 font-medium"><span class="font-extrabold text-red-700 block">BFP (1)</span> Bimb. Fisik Penuh</div>
+          <div class="p-2 rounded-xl bg-orange-50 border border-orange-200 text-orange-900 font-medium"><span class="font-extrabold text-orange-700 block">BFS (2)</span> Bimb. Fisik Sebagian</div>
+          <div class="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-medium"><span class="font-extrabold text-amber-700 block">BI (3)</span> Bimb. Isyarat/Visual</div>
+          <div class="p-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-medium"><span class="font-extrabold text-blue-700 block">BV (4)</span> Bimb. Verbal</div>
+          <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium"><span class="font-extrabold text-emerald-700 block">M (5)</span> Mandiri</div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD HASIL LAPORAN -->
+      <div class="bg-white border border-slate-100 rounded-3xl p-6 md:p-8 shadow-xl shadow-slate-900/5 mb-8">
+        <div class="pb-6 mb-6 border-b border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-teal-600 tracking-wider">Laporan Perkembangan</span>
+            <h2 id="namaSiswaTeks" class="text-2xl font-bold text-slate-800">Ananda: -</h2>
+          </div>
+          <span id="labelTglAktif" class="px-4 py-2 bg-teal-100 text-teal-800 rounded-2xl font-bold text-xs self-start sm:self-auto"> Tanggal: - </span>
+        </div>
+
+        <!-- GRAFIK TREN MINGGUAN (LINE CHART) -->
+        <div class="mb-10">
+          <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2"><span>📈</span> Tren Perkembangan Antar Minggu</h3>
+          <div class="relative w-full h-72 md:h-80 bg-slate-50/50 rounded-2xl p-4 border border-slate-100">
+            <canvas id="chartIEP" role="img" aria-label="Grafik tren skor evaluasi 4 program per minggu" aria-describedby="wadahProgram"></canvas>
+            <!-- Ditampilkan lewat JS saat siswa belum punya laporan sama sekali -->
+            <p id="pesanChartKosong" class="hidden absolute inset-0 flex items-center justify-center text-center text-sm text-slate-400 font-medium px-6">Grafik akan muncul otomatis setelah ada laporan mingguan pertama.</p>
+          </div>
+        </div>
+
+        <!-- CONTAINER PROGRAM -->
+        <div id="wadahProgram" class="space-y-8 mb-8"></div>
+
+        <!-- CATATAN UMUM -->
+        <div class="bg-amber-50/70 border border-amber-200/60 rounded-2xl p-5">
+          <h4 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-2"><span>💬</span> Catatan Pekanan & Rekomendasi Guru:</h4>
+          <p id="catatanTeks" class="text-slate-700 text-sm leading-relaxed font-medium">-</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-100 py-6 text-center text-slate-400 text-xs">
+      <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
+      <div class="mt-2">
+        <a href="admin-input.html" class="text-slate-300 hover:text-slate-500 text-[11px] transition">🔒 Area Guru</a>
+      </div>
+    </footer>
+
+    <!-- FILE JS TERPISAH -->
+    <script src="../js/config.js"></script>
+    <script src="../js/laporan.js"></script>
+  </body>
+</html>

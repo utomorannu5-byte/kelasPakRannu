@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buku Penghubung • Kelas Pak Rannu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+    <!-- NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-sm sticky top-0 z-40 border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-50 rounded-2xl text-xl">🧩</span>
+          <span>Kelas Pak Rannu</span>
+        </a>
+        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-100">📖 Buku Penghubung</span>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="max-w-5xl mx-auto px-6 pt-6 w-full">
+      <div class="breadcrumb text-sm text-slate-500"></div>
+    </div>
+
+    <main class="max-w-3xl mx-auto px-6 py-8 w-full flex-1">
+      <div class="text-center mb-8">
+        <span class="p-3.5 bg-teal-50 text-teal-700 rounded-3xl text-3xl inline-block mb-4 shadow-sm">📖</span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800">Buku Penghubung Harian</h1>
+        <p class="text-slate-500 text-sm md:text-base mt-2 font-medium">Catat perkembangan, kebiasaan mandiri, atau suasana hati anak hari ini untuk langsung diteruskan ke WhatsApp Guru/Orang Tua.</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-10 shadow-xl shadow-slate-900/5">
+        <form onsubmit="kirimBukuPenghubung(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-800 uppercase mb-2">Nama Siswa</label>
+              <input type="text" id="namaSiswa" required placeholder="Contoh: Budi" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium text-sm bg-slate-50" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-800 uppercase mb-2">Tanggal Catatan</label>
+              <input type="date" id="tanggal" required class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium text-sm text-slate-800 bg-slate-50" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-800 uppercase mb-2">Suasana Hati / Mood Anak Hari Ini</label>
+            <select id="moodAnak" class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium text-sm text-slate-800 bg-slate-50">
+              <option value="😊 Ceria & Semangat Belajar">😊 Ceria & Semangat Belajar</option>
+              <option value="😐 Cukup Kooperatif">😐 Cukup Kooperatif</option>
+              <option value="😴 Mengantuk / Agak Lelah">😴 Mengantuk / Agak Lelah</option>
+              <option value="🥺 Butuh Pendampingan & Sabar Extra">🥺 Butuh Pendampingan & Sabar Extra</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-800 uppercase mb-2">Catatan Perkembangan & Aktivitas</label>
+            <textarea
+              id="catatanHarian"
+              rows="5"
+              required
+              placeholder="Contoh: Budi hari ini sudah bisa mencuci tangan sendiri dengan urutan visual, tapi masih butuh dibantu saat memasang kancing baju..."
+              class="w-full px-4 py-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium text-sm bg-slate-50"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-teal-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-teal-600/20 hover:bg-teal-700 transition flex items-center justify-center gap-2.5 text-base">
+            <span>📲</span> Kirim Catatan via WhatsApp
+          </button>
+        </form>
+      </div>
+
+      <p class="text-center text-xs text-slate-400 mt-6 font-medium">🔒 Catatan ini diproses langsung menuju percakapan WhatsApp pribadi antara Guru dan Orang Tua.</p>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-400 text-xs">
+      <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+      document.getElementById("tanggal").valueAsDate = new Date();
+
+      window.kirimBukuPenghubung = function (e) {
+        e.preventDefault();
+        const nomorWA = "6281296032171"; // GANTI DENGAN NOMOR WA ASLI
+        const nama = document.getElementById("namaSiswa").value;
+        const tgl = document.getElementById("tanggal").value;
+        const mood = document.getElementById("moodAnak").value;
+        const catatan = document.getElementById("catatanHarian").value;
+
+        const pesan = `*📖 BUKU PENGHUBUNG HARIAN*%0A%0A` + `*Nama Siswa:* ${nama}%0A` + `*Tanggal:* ${tgl}%0A` + `*Mood Anak:* ${mood}%0A%0A` + `*Catatan Perkembangan:*%0A${catatan}`;
+
+        window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+        showToast("✅ Pesan siap dikirim via WhatsApp!", "success");
+      };
+    </script>
+  </body>
+</html>

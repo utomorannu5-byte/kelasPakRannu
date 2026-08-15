@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- REFACTORED: Viewport anti-zoom & responsif untuk mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Beranda • Kelas Pak Rannu</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // REFACTORED: Menyembunyikan peringatan/warning Tailwind CDN pada console browser
+      tailwind.config = { corePlugins: { preflight: true } };
+      console.warn = () => {};
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Link stylesheet kustom -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex flex-col justify-between">
+    <!-- NAVBAR RESPONSIONAL -->
+    <nav class="custom-navbar sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3.5">
+      <div class="max-w-5xl mx-auto flex justify-between items-center gap-2">
+        <a href="index.html" class="font-extrabold text-lg md:text-xl text-teal-700 flex items-center gap-2"> <span>🧩</span> Kelas Pak Rannu </a>
+        <div class="flex items-center gap-2 md:gap-4">
+          <a href="pages/iep-laporan.html" class="text-xs font-bold text-teal-600 hover:text-teal-800 transition py-1.5 px-2.5 rounded-lg hover:bg-teal-50"> Laporan IEP </a>
+          <a href="pages/admin-input.html" class="text-xs font-bold bg-teal-600 text-white px-3 py-2 rounded-xl hover:bg-teal-700 active:scale-95 transition shadow-sm shadow-teal-600/20 flex items-center gap-1">
+            🔒 <span>Input Guru</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION (Fluid, dioptimalkan untuk mobile dengan indikator swipe) -->
+    <section class="relative max-w-5xl mx-auto px-4 md:px-6 py-10 md:py-16 text-center overflow-hidden flex flex-col items-center">
+      <!-- Latar Belakang Blob yang Bergerak Halus -->
+      <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 -z-10 pointer-events-none flex justify-center items-center">
+        <div class="w-72 h-72 bg-teal-300/30 rounded-full blur-3xl animate-pulse" style="animation-duration: 4s"></div>
+        <div class="w-60 h-60 bg-emerald-200/40 rounded-full blur-3xl -ml-20 -mt-10 animate-pulse" style="animation-duration: 6s"></div>
+      </div>
+
+      <!-- 1. BADGE INFORMASI -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-teal-200/60 text-teal-800 text-xs font-bold mb-4 shadow-xs animate-fluid-badge">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-600"></span>
+        </span>
+        <span>Een fijne dag gewenst!</span>
+      </div>
+
+      <!-- 2. JUDUL UTAMA DENGAN GRADIENT -->
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 leading-tight md:leading-tight tracking-tight animate-fluid-title">
+        Dashboard <br class="hidden sm:inline" />
+        <span class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-xs"> Kelas Pak Rannu </span>
+      </h1>
+
+      <!-- 3. DESKRIPSI UTAMA -->
+      <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium mt-4 animate-fluid-desc">Akses laporan IEP, modul mata pelajaran, galeri kegiatan, dan program tahunan dalam satu tempat.</p>
+
+      <!-- 4. INDIKATOR SWIPE KE BAWAH (MOBILE FRIENDLY) -->
+      <div class="mt-8 md:mt-10 flex flex-col items-center gap-1.5 opacity-75 animate-fluid-desc">
+        <span class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">Usap ke bawah</span>
+
+        <!-- Animasi Tangan / Panah Bergetar Halus Ke Bawah -->
+        <div class="animate-bounce flex flex-col items-center text-teal-600" style="animation-duration: 2s">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-8l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTEN FITUR UTAMA (REFACTORED: GRID MOBILE FRIENDLY) -->
+    <section class="max-w-5xl mx-auto px-4 md:px-6 pb-16 w-full">
+      <div class="text-center mb-6 md:mb-8">
+        <h2 class="text-xl md:text-3xl font-extrabold text-teal-700">Fitur Utama</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Akses cepat ke semua layanan kelas.</p>
+      </div>
+
+      <!-- Container Grid 1 Kolom di HP & 2-4 Kolom di Tablet/Desktop -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+        <!-- Card 1: Laporan IEP -->
+        <div class="parent">
+          <div class="card">
+            <div class="content-box">
+              <span class="card-title">Laporan IEP Siswa</span>
+              <p class="card-content">Grafik & evaluasi mingguan setiap siswa.</p>
+              <a href="pages/iep-laporan.html">
+                <span class="see-more">Akses →</span>
+              </a>
+            </div>
+            <div class="date-box">
+              <span class="month">IEP</span>
+              <span class="date">
+                <img src="assets/iep.webp" alt="Laporan" class="w-10 h-10 object-contain inline-block" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Modul Mapel -->
+        <div class="parent">
+          <div class="card">
+            <div class="content-box">
+              <span class="card-title">Modul Mapel</span>
+              <p class="card-content">Materi & unduh PDF 5 mata pelajaran.</p>
+              <a href="pages/mapel.html">
+                <span class="see-more">Akses →</span>
+              </a>
+            </div>
+            <div class="date-box">
+              <span class="month">PDF</span>
+              <span class="date">
+                <img src="assets/mapellogo.png" alt="Laporan" class="w-10 h-10 object-contain inline-block" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Galeri Kegiatan -->
+        <div class="parent">
+          <div class="card">
+            <div class="content-box">
+              <span class="card-title">Galeri Kegiatan</span>
+              <p class="card-content">Lihat dan bagikan momen berharga kegiatan belajar.</p>
+              <a href="pages/galeri.html">
+                <span class="see-more">Akses →</span>
+              </a>
+            </div>
+            <div class="date-box">
+              <span class="month">Galeri</span>
+              <span class="date">
+                <img src="assets/galeri.webp" alt="Galeri" class="w-15 h-15 object-contain inline-block" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Program Tahunan -->
+        <div class="parent">
+          <div class="card">
+            <div class="content-box">
+              <span class="card-title">Program Tahunan</span>
+              <p class="card-content">Kurikulum unggulan literasi, budidaya, ADL, halaqah.</p>
+              <a href="pages/program-tahunan.html">
+                <span class="see-more">Akses →</span>
+              </a>
+            </div>
+            <div class="date-box">
+              <span class="month">ProTa</span>
+              <span class="date">
+                <img src="assets/prota.webp" alt="Laporan" class="w-10 h-10 object-contain inline-block" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-xs">
+      <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT UTAMA -->
+    <script src="js/main.js"></script>
+
+    <!-- GELEMBUNG WHATSAPP MELAYANG (PILL SHAPE - MOBILE FRIENDLY) -->
+    <a
+      href="https://wa.me/6281296032171?text=Halo%20Pak%20Rannu,%20saya%20orang%20tua/wali%20dari..."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white px-4 py-2.5 rounded-full shadow-lg shadow-emerald-500/25 transition-all duration-200 flex items-center gap-2 border border-emerald-400/30"
+      aria-label="Hubungi via WhatsApp"
+    >
+      <!-- Indicator titik hijau online -->
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+      </span>
+
+      <!-- Icon WA -->
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <path
+          d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.205 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"
+        />
+      </svg>
+
+      <span class="text-xs font-bold tracking-wide">Hub Pak Rannu</span>
+    </a>
+  </body>
+</html>

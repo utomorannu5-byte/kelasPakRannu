@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modul Mapel • Kelas Pak Rannu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+    <!-- NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-sm sticky top-0 z-40 border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-50 rounded-2xl text-xl">🧩</span>
+          <span>Kelas Pak Rannu</span>
+        </a>
+        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-100">📚 Modul Mapel</span>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="max-w-5xl mx-auto px-6 pt-6 w-full">
+      <div class="breadcrumb text-sm text-slate-500"></div>
+    </div>
+
+    <!-- MAIN -->
+    <main class="max-w-5xl mx-auto px-6 py-10 w-full flex-1">
+      <div class="text-center mb-12">
+        <span class="date">
+          <img src="../assets/mapellogo.png" alt="Laporan" class="w-40 h-40 object-contain inline-block" />
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800">Modul Mata Pelajaran</h1>
+        <p class="text-slate-500 text-sm md:text-base mt-2 font-medium">Klik salah satu mapel untuk melihat deskripsi dan mengunduh modul PDF-nya.</p>
+      </div>
+
+      <!-- Grid 5 Mapel -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. MATEMATIKA -->
+        <div class="card">
+          <p class="card-title">Matematika</p>
+          <p class="small-desc">Latihan mengenal angka visual, mengenal nilai uang, mengenal jam, penjumlahan dasar.</p>
+          <button
+            onclick="bukaModal('Matematika', 'Modul ini berisi materi konsep berhitung dasar dengan bantuan visual/gambar benda konkret.', '../assets/modul-matematika.pdf')"
+            class="w-full bg-amber-50 text-amber-800 font-bold text-sm py-3 rounded-2xl border border-amber-100 shadow-sm hover:bg-amber-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+
+        <!-- 2. BAHASA -->
+        <div class="card">
+          <p class="card-title">Bahasa</p>
+          <p class="small-desc">Pengenalan huruf, kosa kata harian bergambar, serta latihan menebalkan huruf.</p>
+          <button
+            onclick="bukaModal('Bahasa', 'Modul Bahasa mencakup aktivitas mengenalkan huruf alfabet dan kosa kata harian.', '../assets/modul-bahasa.pdf')"
+            class="w-full bg-sky-50 text-sky-800 font-bold text-sm py-3 rounded-2xl border border-sky-100 shadow-sm hover:bg-sky-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+
+        <!-- 3. IPA -->
+        <div class="card">
+          <p class="card-title">IPA</p>
+          <p class="small-desc">Mengenal tumbuhan sekitar, dan lingkungan hidup secara langsung.</p>
+          <button
+            onclick="bukaModal('IPA', 'Materi IPA fokus pada pengenalan alam sekitar, hewan peliharaan, dan anggota tubuh.', '../assets/modul-ipa.pdf')"
+            class="w-full bg-emerald-50 text-emerald-800 font-bold text-sm py-3 rounded-2xl border border-emerald-100 shadow-sm hover:bg-emerald-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+
+        <!-- 4. PENGETAHUAN UMUM -->
+        <div class="card">
+          <p class="card-title">Pengetahuan Umum (PU)</p>
+          <p class="small-desc">Mempelajari kemandirian harian dan interaksi sosial bermasyarakat dan bernegara.</p>
+          <button
+            onclick="bukaModal('Pengetahuan Umum (PU)', 'Modul PU berisi langkah visual kebiasaan mandiri harian (bina diri).', '../assets/modul-pu.pdf')"
+            class="w-full bg-purple-50 text-purple-800 font-bold text-sm py-3 rounded-2xl border border-purple-100 shadow-sm hover:bg-purple-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+
+        <!-- 5. SBK -->
+        <div class="card">
+          <p class="card-title">SBK</p>
+          <p class="small-desc">Seni budaya & keterampilan: mewarnai pola tebal, kerajinan tangan, menggunting dan melipat.</p>
+          <button
+            onclick="bukaModal('SBK', 'Modul SBK memuat lembar kerja mewarnai dan panduan stimulasi motorik halus.', '../assets/modul-sbk.pdf')"
+            class="w-full bg-rose-50 text-rose-800 font-bold text-sm py-3 rounded-2xl border border-rose-100 shadow-sm hover:bg-rose-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+
+        <!-- 6. TATA BOGA -->
+        <div class="card">
+          <p class="card-title">TATA BOGA</p>
+          <p class="small-desc">Seni budaya & keterampilan: mewarnai pola tebal, kerajinan tangan, menggunting dan melipat.</p>
+          <button
+            onclick="bukaModal('TATA BOGA', 'Modul TATA BOGA memuat panduan praktis untuk aktivitas kreatif.', '../assets/modul-tataboga.pdf')"
+            class="w-full bg-rose-50 text-rose-800 font-bold text-sm py-3 rounded-2xl border border-rose-100 shadow-sm hover:bg-rose-100 transition"
+          >
+            Buka Modul PDF →
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-400 text-xs">
+      <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
+    </footer>
+
+    <!-- MODAL PDF -->
+    <div id="modalMateri" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-200">
+        <div class="w-12 h-12 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center text-2xl mb-4">📄</div>
+        <h3 id="modalJudul" class="text-xl font-bold text-slate-800 mb-2">Judul Mapel</h3>
+        <p id="modalIsi" class="text-slate-500 text-sm leading-relaxed mb-6 font-medium">Deskripsi materi mapel.</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a id="btnDownload" href="#" download target="_blank" class="bg-teal-600 text-white font-bold text-sm px-5 py-3 rounded-xl hover:bg-teal-700 transition text-center flex-1 flex items-center justify-center gap-2">
+            <span>📥</span> Unduh Modul PDF
+          </a>
+          <button onclick="tutupModal()" class="bg-slate-100 text-slate-500 font-bold text-sm px-5 py-3 rounded-xl hover:bg-slate-200 transition">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+      function bukaModal(judul, isi, namaFilePdf) {
+        document.getElementById("modalJudul").innerText = judul;
+        document.getElementById("modalIsi").innerText = isi;
+        document.getElementById("btnDownload").href = namaFilePdf;
+        document.getElementById("modalMateri").classList.remove("hidden");
+        document.getElementById("modalMateri").classList.add("flex");
+      }
+
+      function tutupModal() {
+        document.getElementById("modalMateri").classList.add("hidden");
+        document.getElementById("modalMateri").classList.remove("flex");
+      }
+    </script>
+  </body>
+</html>

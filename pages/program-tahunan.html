@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Program Tahunan • Kelas Pak Rannu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+    <!-- NAVBAR -->
+    <nav class="bg-white/80 backdrop-blur-sm sticky top-0 z-40 border-b border-slate-200">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-50 rounded-2xl text-xl">🧩</span>
+          <span>Kelas Pak Rannu</span>
+        </a>
+        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-100">🌱 Program Tahunan</span>
+      </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="max-w-5xl mx-auto px-6 pt-6 w-full">
+      <div class="breadcrumb text-sm text-slate-500"></div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-6 py-8 w-full flex-1">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="date">
+          <img src="../assets/prota.webp" alt="Laporan" class="w-40 h-40 object-contain inline-block" />
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800">Program Unggulan Tahunan</h1>
+        <p class="text-slate-500 text-sm md:text-base mt-2 font-medium">Fokus pembelajaran fungsional yang membekali siswa dengan keterampilan hidup mandiri, vokasional, dan sosial secara terintegrasi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Program 1 -->
+        <div class="bg-white border border-emerald-100 rounded-3xl p-6 shadow-xl shadow-slate-900/5 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <div>
+            <div class="w-14 h-14 bg-emerald-50 text-emerald-800 rounded-2xl flex items-center justify-center text-3xl mb-5 shadow-inner">🪙</div>
+            <span class="text-xs font-extrabold uppercase text-emerald-600 tracking-wider">Program 1</span>
+            <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Literasi Keuangan</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4 font-medium">Pembelajaran fungsional untuk mengenal mata uang Rupiah, membedakan nominal, simulasi transaksi jual-beli sederhana, dan konsep kembalian uang.</p>
+            <ul class="text-xs font-semibold text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2">🔹 Mengenal Fisik & Nominal Uang</li>
+              <li class="flex items-center gap-2">🔹 Simulasi Belanja di Kelas</li>
+              <li class="flex items-center gap-2">🔹 Pengenalan Konsep Jual-beli</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 text-xs font-bold text-teal-700">Target: Kemandirian Transaksi</div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="bg-white border border-emerald-100 rounded-3xl p-6 shadow-xl shadow-slate-900/5 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <div>
+            <div class="w-14 h-14 bg-emerald-50 text-emerald-800 rounded-2xl flex items-center justify-center text-3xl mb-5 shadow-inner">🐟</div>
+            <span class="text-xs font-extrabold uppercase text-emerald-600 tracking-wider">Program 2</span>
+            <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Budidaya Kangkung & Lele</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4 font-medium">Kegiatan vokasional berbasis alam: menanam kangkung (hidroponik/tanah), memberi makan ikan lele, merawat, hingga menikmati hasil panen.</p>
+            <ul class="text-xs font-semibold text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2">🔹 Penyemaian & Perawatan Tanaman</li>
+              <li class="flex items-center gap-2">🔹 Pemberian Pakan & Cek Air Lele</li>
+              <li class="flex items-center gap-2">🔹 Panen</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 text-xs font-bold text-teal-700">Target: Keterampilan Vokasional</div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="bg-white border border-purple-100 rounded-3xl p-6 shadow-xl shadow-slate-900/5 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <div>
+            <div class="w-14 h-14 bg-purple-50 text-purple-800 rounded-2xl flex items-center justify-center text-3xl mb-5 shadow-inner">🍳</div>
+            <span class="text-xs font-extrabold uppercase text-purple-600 tracking-wider">Program 3</span>
+            <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Keterampilan Tata Boga</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4 font-medium">Mengembangkan keterampilan praktis pengolahan makanan, mulai dari pengenalan bahan dan resep dasar, serta memberikan pengalaman dalam proses memasak.</p>
+            <ul class="text-xs font-semibold text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2">🔹 Pengolahan & Pembuatan Produk Boga</li>
+              <li class="flex items-center gap-2">🔹 Teknik & Persiapan Bahan (Pre-Cooking Skills)</li>
+              <li class="flex items-center gap-2">🔹 Pengemasan & Penyajian Produk (Packaging & Plating)</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 text-xs font-bold text-teal-700">Target: Keterampilan Dasar, Pengembangan Skill dan Motorik</div>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="bg-white border border-purple-100 rounded-3xl p-6 shadow-xl shadow-slate-900/5 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <div>
+            <div class="w-14 h-14 bg-purple-50 text-purple-800 rounded-2xl flex items-center justify-center text-3xl mb-5 shadow-inner">🕌</div>
+            <span class="text-xs font-extrabold uppercase text-purple-600 tracking-wider">Program 4</span>
+            <h3 class="text-xl font-bold text-slate-800 mt-1 mb-3">Halaqah Jumat</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4 font-medium">Pembinaan karakter dan spiritual melalui kegiatan halaqah Jumat: pengenalan huruf hijaiyah, hafalan doa pendek, serta pembiasaan duduk tenang dan menyimak.</p>
+            <ul class="text-xs font-semibold text-slate-400 space-y-2 mb-6">
+              <li class="flex items-center gap-2">🔹 Mengenal Huruf Hijaiyah</li>
+              <li class="flex items-center gap-2">🔹 Duduk Tenang & Menyimak</li>
+              <li class="flex items-center gap-2">🔹 Hafalan Doa/Surah Pendek</li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-200 text-xs font-bold text-teal-700">Target: Karakter & Spiritual</div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-400 text-xs">
+      <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
+    </footer>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

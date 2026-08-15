@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Koleksi Siswa & Laporan IEP
+    match /laporan_iep/{siswaId} {
+      // Guru/Admin yang login memiliki akses penuh (Read/Write)
+      allow write: if request.auth != null;
+      
+      // Wali murid hanya bisa membaca JIKA token di request sesuai ID siswa
+      allow read: if request.auth != null || resource.data.pinAkses == request.headers.pinAkses;
+    }
+    
+    // 2. Koleksi Khusus Admin Input
+    match /admin_data/{document=**} {
+      allow read, write: if request.auth != null; // Wajib Login Admin
+    }
+  }
+}
