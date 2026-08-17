@@ -67,15 +67,34 @@ function cekStatusLoginGuru() {
 function verifikasiPin(e) {
   if (e) e.preventDefault();
   const inputPin = document.getElementById("inputPin");
+  const pinValue = inputPin ? inputPin.value.trim() : "";
 
-  if (inputPin && inputPin.value === window.KONFIG.PIN_GURU) {
+  // Check rate limit untuk prevent brute force
+  const rateLimitCheck = Security.checkRateLimit("pin_attempts_guru", 5, 60000);
+  if (!rateLimitCheck.allowed) {
+    Logger.error(`Terlalu banyak percobaan PIN. Coba lagi dalam ${Math.ceil(rateLimitCheck.remainingTime / 1000)} detik`);
+    return;
+  }
+
+  // Validasi PIN format
+  const pinValidation = Security.validatePin(pinValue);
+  if (!pinValidation.valid) {
+    Logger.error(pinValidation.error);
+    if (inputPin) inputPin.value = "";
+    return;
+  }
+
+  // Validasi PIN value
+  if (pinValue === window.KONFIG.PIN_GURU) {
     sessionStorage.setItem("is_admin_logged_in", "true");
     const modalPin = document.getElementById("modalPin");
     if (modalPin) modalPin.classList.add("hidden");
 
+    Security.resetRateLimit("pin_attempts_guru");
+    Logger.success("PIN benar, akses diberikan");
     inisialisasiFormAdmin();
   } else {
-    alert("❌ PIN Salah!");
+    Logger.warn("PIN salah, percobaan " + rateLimitCheck.attemptsUsed);
     if (inputPin) inputPin.value = "";
   }
 }
@@ -152,58 +171,116 @@ async function simpanDataPekanan(e) {
     btnSubmit.innerText = "⏳ Menyimpan Data...";
   }
 
-  const selectSiswa = document.getElementById("pilihSiswaAdmin");
-  const kunci = selectSiswa ? selectSiswa.value : window.KONFIG.DAFTAR_SISWA[0].id;
-  const tgl = document.getElementById("tglEvaluasi")?.value || "";
-  const lbl = document.getElementById("labelMinggu")?.value || "";
-  const catatanAdmin = document.getElementById("catatanAdmin")?.value || "";
-
-  const payload = {
-    siswaId: kunci,
-    tanggal: tgl,
-    label: lbl,
-    catatan: catatanAdmin,
-    token: window.KONFIG.TOKEN_ADMIN,
-  };
-
-  window.KONFIG.STRUKTUR_PROGRAM.forEach((prog) => {
-    const arr = [];
-    prog.indikator.forEach((_, idx) => {
-      const elSelect = document.getElementById(`${prog.id}_${idx}`);
-      arr.push(elSelect ? elSelect.value : "TA");
-    });
-    payload[prog.id] = arr;
-
-    const keyCatatan = "catatan" + prog.id.charAt(0).toUpperCase() + prog.id.slice(1);
-    const elCatatan = document.getElementById(`catatan_${prog.id}`);
-    payload[keyCatatan] = elCatatan ? elCatatan.value : "";
-  });
-
-  if (!db[kunci]) {
-    const namaOpt = selectSiswa ? selectSiswa.selectedOptions[0].text.replace(/^\d+\.\s*/, "") : kunci;
-    db[kunci] = { nama: "Ananda: " + namaOpt, laporanMingguan: [] };
-  }
-
-  // Simpan ke cache lokal TANPA token (token hanya perlu dikirim ke server)
-  const { token, ...payloadLokal } = payload;
-  db[kunci].laporanMingguan.push(payloadLokal);
-  localStorage.setItem(KUNCI_LOCALSTORAGE, JSON.stringify(db));
-
   try {
+    // 1. Validasi input
+    const selectSiswa = document.getElementById("pilihSiswaAdmin");
+    const tglInput = document.getElementById("tglEvaluasi");
+    const labelInput = document.getElementById("labelMinggu");
+    const catatanAdminInput = document.getElementById("catatanAdmin");
+
+    const kunci = selectSiswa ? selectSiswa.value : window.KONFIG.DAFTAR_SISWA[0].id;
+    const tgl = tglInput?.value || "";
+    const lbl = labelInput?.value || "";
+    const catatanAdmin = catatanAdminInput?.value || "";
+
+    // Validasi form fields
+    const validationErrors = Logger.validateForm(document.querySelector("form"));
+    if (validationErrors.length > 0) {
+      Logger.error("Form validation gagal: " + validationErrors.join(", "));
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = "➕ Tambahkan Laporan Minggu Ini Ke Database";
+      }
+      return;
+    }
+
+    // Validasi tanggal
+    const dateValidation = Security.validateDate(tgl);
+    if (!dateValidation.valid) {
+      Logger.error(dateValidation.error);
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = "➕ Tambahkan Laporan Minggu Ini Ke Database";
+      }
+      return;
+    }
+
+    // Validasi label minggu (minimal 3 karakter)
+    const labelValidation = Security.validateTextLength(lbl, 3, 100);
+    if (!labelValidation.valid) {
+      Logger.error(labelValidation.error);
+      if (btnSubmit) {
+        btnSubmit.disabled = false;
+        btnSubmit.innerText = "➕ Tambahkan Laporan Minggu Ini Ke Database";
+      }
+      return;
+    }
+
+    // 2. Buat payload dengan sanitasi
+    const payload = {
+      siswaId: kunci,
+      tanggal: tgl,
+      label: Security.sanitizeInput(lbl),
+      catatan: Security.sanitizeInput(catatanAdmin),
+      token: window.KONFIG.TOKEN_ADMIN,
+    };
+
+    window.KONFIG.STRUKTUR_PROGRAM.forEach((prog) => {
+      const arr = [];
+      prog.indikator.forEach((_, idx) => {
+        const elSelect = document.getElementById(`${prog.id}_${idx}`);
+        arr.push(elSelect ? elSelect.value : "TA");
+      });
+      payload[prog.id] = arr;
+
+      const keyCatatan = "catatan" + prog.id.charAt(0).toUpperCase() + prog.id.slice(1);
+      const elCatatan = document.getElementById(`catatan_${prog.id}`);
+      payload[keyCatatan] = Security.sanitizeInput(elCatatan ? elCatatan.value : "");
+    });
+
+    // 3. Simpan ke localStorage
+    if (!db[kunci]) {
+      const namaOpt = selectSiswa ? selectSiswa.selectedOptions[0].text.replace(/^\d+\.\s*/, "") : kunci;
+      db[kunci] = { nama: "Ananda: " + namaOpt, laporanMingguan: [] };
+    }
+
+    const { token, ...payloadLokal } = payload;
+    db[kunci].laporanMingguan.push(payloadLokal);
+
+    if (!Logger.Logger.saveToStorage(KUNCI_LOCALSTORAGE.split("_")[0], db)) {
+      throw new Error("Gagal menyimpan ke localStorage");
+    }
+
+    Logger.info("Data simpan lokal berhasil", { siswaId: kunci, tanggal: tgl });
+
+    // 4. Kirim ke Google Apps Script (backend)
     if (window.KONFIG.URL_SCRIPT && window.KONFIG.URL_SCRIPT.trim() !== "") {
-      await fetch(window.KONFIG.URL_SCRIPT, {
+      const sendResult = await Logger.fetchSafe(window.KONFIG.URL_SCRIPT, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-    }
-  } catch (err) {
-    console.warn("Gagal mengirim ke Google Apps Script, tetapi tersimpan di penyimpanan lokal.", err);
-  }
 
-  alert("✅ Laporan " + lbl + " berhasil disimpan!");
-  location.reload();
+      if (sendResult.success) {
+        Logger.success(`Laporan ${lbl} berhasil disimpan ke server!`);
+      } else {
+        Logger.warn(`Laporan ${lbl} disimpan lokal saja. Server error: ${sendResult.error}`);
+      }
+    } else {
+      Logger.warn("URL backend tidak dikonfigurasi, data hanya tersimpan lokal");
+    }
+
+    setTimeout(() => {
+      location.reload();
+    }, 1500);
+  } catch (err) {
+    Logger.error("Error saat simpan: " + err.message);
+    if (btnSubmit) {
+      btnSubmit.disabled = false;
+      btnSubmit.innerText = "➕ Tambahkan Laporan Minggu Ini Ke Database";
+    }
+  }
 }
 
 // --- 🧑‍🎓 ISI OPSI DROPDOWN SISWA DARI KONFIG (bukan hardcode di HTML) ---

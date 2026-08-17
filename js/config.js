@@ -14,6 +14,28 @@
 // ============================================================
 
 window.KONFIG = {
+  // ========== DARK MODE CONFIGURATION ==========
+  DARK_MODE: {
+    // 'light' = selalu light mode
+    // 'dark' = selalu dark mode
+    // 'auto' = mengikuti preferensi sistem (default)
+    defaultMode: "auto",
+
+    // ID element toggle button
+    toggleButtonId: "darkModeToggle",
+
+    // Icon toggle button
+    toggleIconLight: "🌙", // Icon saat light mode
+    toggleIconDark: "☀️", // Icon saat dark mode
+
+    // Smooth transition antar mode
+    enableTransitions: true,
+
+    // Storage key untuk menyimpan preferensi user
+    storageKey: "darkModeEnabled",
+  },
+
+  // ========== GURU & AKSES CONFIGURATION ==========
   // PIN akses khusus guru untuk halaman input IEP (admin-input.html)
   PIN_GURU: "1818",
 
@@ -29,6 +51,7 @@ window.KONFIG = {
   // Nomor WhatsApp Pak Rannu (dipakai gelembung WA di beranda & buku penghubung)
   NOMOR_WA: "6281296032171",
 
+  // ========== SISWA & EVALUASI CONFIGURATION ==========
   // Daftar siswa kelas: id = key database, nama = label tampilan
   DAFTAR_SISWA: [
     { id: "fauzan", nama: "Fauzan" },

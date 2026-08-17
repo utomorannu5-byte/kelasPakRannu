@@ -5,20 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Buku Penghubung • Kelas Pak Rannu</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/config.js"></script>
+    <script src="../js/darkmode.js"></script>
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col">
     <!-- NAVBAR -->
-    <nav class="bg-white/80 backdrop-blur-sm sticky top-0 z-40 border-b border-slate-200">
+    <nav class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm sticky top-0 z-40 border-b border-slate-200 dark:border-slate-700">
       <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
-          <span class="p-2 bg-teal-50 rounded-2xl text-xl">🧩</span>
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 dark:text-teal-400 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-50 dark:bg-teal-950 rounded-2xl text-xl">🧩</span>
           <span>Kelas Pak Rannu</span>
         </a>
-        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-100">📖 Buku Penghubung</span>
+        <div class="flex items-center gap-4">
+          <button id="darkModeToggle" class="text-xl hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-lg transition" aria-label="Aktifkan dark mode">🌙</button>
+          <span class="text-xs font-bold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950 px-3 py-1.5 rounded-xl border border-teal-100 dark:border-teal-800">📖 Buku Penghubung</span>
+        </div>
       </div>
     </nav>
 

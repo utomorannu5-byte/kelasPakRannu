@@ -237,3 +237,91 @@
   animation: fluidScaleUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
   opacity: 0;
 }
+
+/* ========== DARK MODE STYLES ========== */
+
+/* Dark Mode - Card Title */
+.dark .card-title {
+  color: #e2e8f0;
+}
+
+/* Dark Mode - Card Description */
+.dark .small-desc {
+  color: #cbd5e1;
+}
+
+/* Dark Mode - Main Card Styles */
+.dark .card {
+  background: linear-gradient(135deg, #0000 18.75%, #1e293b 0 31.25%, #0000 0), repeating-linear-gradient(45deg, #1e293b -6.25% 6.25%, #0f172a 0 18.75%);
+  background-size: 60px 60px;
+  background-position:
+    0 0,
+    0 0;
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 30px 30px -10px;
+}
+
+.dark .card:hover {
+  background-position:
+    -100px 100px,
+    -100px 100px;
+}
+
+/* Dark Mode - Content Box */
+.dark .content-box {
+  background: rgba(15, 118, 140, 0.85);
+}
+
+.dark .content-box .card-title {
+  color: #f0f9ff;
+}
+
+.dark .content-box .card-content {
+  color: #e0f2fe;
+}
+
+.dark .content-box .see-more {
+  background: #1e293b;
+  color: #0ea5e9;
+}
+
+.dark .content-box .see-more:hover {
+  background: #0f172a;
+}
+
+/* Dark Mode - Date Box */
+.dark .date-box {
+  background: #1e293b;
+  border-color: #0ea5e9;
+  box-shadow: rgba(0, 0, 0, 0.5) 0px 17px 10px -10px;
+}
+
+.dark .date-box .month,
+.dark .date-box .date {
+  color: #0ea5e9;
+}
+
+/* Dark Mode - Toast Notifications */
+.dark .toast {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-left: 4px solid #0ea5e9;
+}
+
+.dark .toast.success {
+  border-left-color: #10b981;
+}
+
+.dark .toast.error {
+  border-left-color: #ef4444;
+}
+
+.dark .toast.warning {
+  border-left-color: #f59e0b;
+}
+
+/* Dark Mode - Transition for smooth switching */
+* {
+  @apply transition-colors duration-300;
+}

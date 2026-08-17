@@ -10,7 +10,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       // REFACTORED: Menyembunyikan peringatan/warning Tailwind CDN pada console browser
-      tailwind.config = { corePlugins: { preflight: true } };
+      tailwind.config = {
+        darkMode: "class",
+        corePlugins: { preflight: true },
+      };
       console.warn = () => {};
     </script>
 
@@ -21,15 +24,42 @@
 
     <!-- Link stylesheet kustom -->
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- GOOGLE ANALYTICS (Tracking penggunaan app) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6T8QGGVLW4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      // Replace G-6T8QGGVLW4 dengan ID Google Analytics Anda
+      // gtag('config', 'G-6T8QGGVLW4');
+    </script>
+
+    <!-- DARK MODE SCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/darkmode.js"></script>
+
+    <!-- UTILITY SCRIPTS (Logger, Security, Tests) -->
+    <script src="js/logger.js"></script>
+    <script src="js/security.js"></script>
+    <script src="js/tests.js"></script>
   </head>
-  <body class="bg-slate-50 text-slate-700 antialiased min-h-screen flex flex-col justify-between">
+  <body class="bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
     <!-- NAVBAR RESPONSIONAL -->
-    <nav class="custom-navbar sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-6 py-3.5">
+    <nav class="custom-navbar sticky top-0 z-40 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-700/80 px-4 md:px-6 py-3.5">
       <div class="max-w-5xl mx-auto flex justify-between items-center gap-2">
-        <a href="index.html" class="font-extrabold text-lg md:text-xl text-teal-700 flex items-center gap-2"> <span>🧩</span> Kelas Pak Rannu </a>
+        <a href="index.html" class="font-extrabold text-lg md:text-xl text-teal-700 dark:text-teal-400 flex items-center gap-2"> <span>🧩</span> Kelas Pak Rannu </a>
         <div class="flex items-center gap-2 md:gap-4">
-          <a href="pages/iep-laporan.html" class="text-xs font-bold text-teal-600 hover:text-teal-800 transition py-1.5 px-2.5 rounded-lg hover:bg-teal-50"> Laporan IEP </a>
-          <a href="pages/admin-input.html" class="text-xs font-bold bg-teal-600 text-white px-3 py-2 rounded-xl hover:bg-teal-700 active:scale-95 transition shadow-sm shadow-teal-600/20 flex items-center gap-1">
+          <a href="pages/iep-laporan.html" class="text-xs font-bold text-teal-600 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition py-1.5 px-2.5 rounded-lg hover:bg-teal-50 dark:hover:bg-slate-700">
+            Laporan IEP
+          </a>
+          <button id="darkModeToggle" class="text-xl hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-lg transition" aria-label="Aktifkan dark mode">🌙</button>
+          <a
+            href="pages/admin-input.html"
+            class="text-xs font-bold bg-teal-600 dark:bg-teal-700 text-white px-3 py-2 rounded-xl hover:bg-teal-700 dark:hover:bg-teal-600 active:scale-95 transition shadow-sm shadow-teal-600/20 flex items-center gap-1"
+          >
             🔒 <span>Input Guru</span>
           </a>
         </div>
@@ -45,7 +75,9 @@
       </div>
 
       <!-- 1. BADGE INFORMASI -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 border border-teal-200/60 text-teal-800 text-xs font-bold mb-4 shadow-xs animate-fluid-badge">
+      <div
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50/90 dark:bg-teal-900/30 border border-teal-200/60 dark:border-teal-700/60 text-teal-800 dark:text-teal-300 text-xs font-bold mb-4 shadow-xs animate-fluid-badge"
+      >
         <span class="relative flex h-2 w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-600"></span>
@@ -54,20 +86,22 @@
       </div>
 
       <!-- 2. JUDUL UTAMA DENGAN GRADIENT -->
-      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 leading-tight md:leading-tight tracking-tight animate-fluid-title">
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-800 dark:text-white leading-tight md:leading-tight tracking-tight animate-fluid-title">
         Dashboard <br class="hidden sm:inline" />
         <span class="bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 bg-clip-text text-transparent drop-shadow-xs"> Kelas Pak Rannu </span>
       </h1>
 
       <!-- 3. DESKRIPSI UTAMA -->
-      <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium mt-4 animate-fluid-desc">Akses laporan IEP, modul mata pelajaran, galeri kegiatan, dan program tahunan dalam satu tempat.</p>
+      <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium mt-4 animate-fluid-desc">
+        Akses laporan IEP, modul mata pelajaran, galeri kegiatan, dan program tahunan dalam satu tempat.
+      </p>
 
       <!-- 4. INDIKATOR SWIPE KE BAWAH (MOBILE FRIENDLY) -->
       <div class="mt-8 md:mt-10 flex flex-col items-center gap-1.5 opacity-75 animate-fluid-desc">
-        <span class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">Usap ke bawah</span>
+        <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 tracking-wider uppercase">Usap ke bawah</span>
 
         <!-- Animasi Tangan / Panah Bergetar Halus Ke Bawah -->
-        <div class="animate-bounce flex flex-col items-center text-teal-600" style="animation-duration: 2s">
+        <div class="animate-bounce flex flex-col items-center text-teal-600 dark:text-teal-400" style="animation-duration: 2s">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-8l-7 7-7-7"></path>
           </svg>
@@ -78,8 +112,8 @@
     <!-- KONTEN FITUR UTAMA (REFACTORED: GRID MOBILE FRIENDLY) -->
     <section class="max-w-5xl mx-auto px-4 md:px-6 pb-16 w-full">
       <div class="text-center mb-6 md:mb-8">
-        <h2 class="text-xl md:text-3xl font-extrabold text-teal-700">Fitur Utama</h2>
-        <p class="text-slate-500 text-xs sm:text-sm mt-1">Akses cepat ke semua layanan kelas.</p>
+        <h2 class="text-xl md:text-3xl font-extrabold text-teal-700 dark:text-teal-400">Fitur Utama</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-1">Akses cepat ke semua layanan kelas.</p>
       </div>
 
       <!-- Container Grid 1 Kolom di HP & 2-4 Kolom di Tablet/Desktop -->
@@ -163,7 +197,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-xs">
+    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-6 text-center text-slate-500 dark:text-slate-400 text-xs">
       <p>© 2026 Ruang Kelas Pak Rannu • Belajar Mengajar Esensial.</p>
     </footer>
 
@@ -175,7 +209,7 @@
       href="https://wa.me/6281296032171?text=Halo%20Pak%20Rannu,%20saya%20orang%20tua/wali%20dari..."
       target="_blank"
       rel="noopener noreferrer"
-      class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white px-4 py-2.5 rounded-full shadow-lg shadow-emerald-500/25 transition-all duration-200 flex items-center gap-2 border border-emerald-400/30"
+      class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-600 dark:bg-emerald-700 dark:hover:bg-emerald-600 active:scale-95 text-white px-4 py-2.5 rounded-full shadow-lg shadow-emerald-500/25 transition-all duration-200 flex items-center gap-2 border border-emerald-400/30"
       aria-label="Hubungi via WhatsApp"
     >
       <!-- Indicator titik hijau online -->

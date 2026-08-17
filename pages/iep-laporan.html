@@ -2,31 +2,67 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- VIEWPORT: Optimized untuk mobile dengan zoom control -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
     <title>Laporan Perkembangan IEP - Kelas Pak Rannu</title>
     <!-- Library Tailwind & Chart.js -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
     <style>
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
       }
+      /* Mobile-first responsive adjustments */
+      @media (max-width: 640px) {
+        input,
+        select,
+        textarea {
+          font-size: 16px; /* Prevent auto-zoom on iOS */
+        }
+      }
     </style>
+
+    <!-- GOOGLE ANALYTICS -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6T8QGGVLW4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      // Replace G-XXXXXXXXXX dengan ID Google Analytics Anda
+    </script>
+
+    <!-- UTILITY SCRIPTS (Logger, Security, Tests) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/darkmode.js"></script>
+    <script src="../js/logger.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/tests.js"></script>
   </head>
-  <body class="bg-amber-50/50 text-slate-700 antialiased min-h-screen flex flex-col justify-between">
+  <body class="bg-amber-50/50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
     <!-- NAVBAR -->
-    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-amber-100">
+    <nav class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md sticky top-0 z-40 border-b border-amber-100 dark:border-slate-700">
       <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-        <a href="../index.html" class="font-extrabold text-xl text-teal-700 flex items-center gap-2.5">
-          <span class="p-2 bg-teal-100 rounded-2xl text-xl">🧩</span>
+        <a href="../index.html" class="font-extrabold text-xl text-teal-700 dark:text-teal-400 flex items-center gap-2.5">
+          <span class="p-2 bg-teal-100 dark:bg-teal-950 rounded-2xl text-xl">🧩</span>
           <span>Kelas Pak Rannu</span>
         </a>
-        <a href="../index.html">
-          <span class="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1.5 rounded-xl border border-teal-200"> ⬅️ Home </span>
-        </a>
+        <div class="flex items-center gap-4">
+          <button id="darkModeToggle" class="text-xl hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-lg transition" aria-label="Aktifkan dark mode">🌙</button>
+          <a href="../index.html">
+            <span class="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950 px-3 py-1.5 rounded-xl border border-teal-200 dark:border-teal-800"> ⬅️ Home </span>
+          </a>
+        </div>
       </div>
     </nav>
 

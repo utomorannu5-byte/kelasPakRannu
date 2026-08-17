@@ -14,6 +14,7 @@ let chartIEP = null;
 function verifikasiAksesSiswa() {
   const pinTersimpan = sessionStorage.getItem("pin_akses_siswa");
   if (pinTersimpan) {
+    Logger.info("PIN tersimpan ditemukan, memuat data...");
     muatDataSiswaOnline(pinTersimpan);
     return true;
   }
@@ -63,15 +64,39 @@ function tampilkanModalPin() {
     e.preventDefault();
     const pin = document.getElementById("inputPinSiswa").value.trim();
     const btn = document.getElementById("btnBukaLaporan");
+    const errorMsg = document.getElementById("pesanErrorPin");
+
+    // Validasi PIN format
+    const pinValidation = Security.validatePin(pin);
+    if (!pinValidation.valid) {
+      Logger.error(pinValidation.error);
+      errorMsg.textContent = pinValidation.error;
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
+    // Check rate limit
+    const rateLimitCheck = Security.checkRateLimit("pin_attempts_siswa", 5, 60000);
+    if (!rateLimitCheck.allowed) {
+      Logger.error(`Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil(rateLimitCheck.remainingTime / 1000)} detik`);
+      errorMsg.textContent = "Terlalu banyak percobaan. Coba lagi nanti.";
+      errorMsg.classList.remove("hidden");
+      return;
+    }
+
     btn.innerText = "⏳ Memeriksa PIN...";
     btn.disabled = true;
 
     const sukses = await muatDataSiswaOnline(pin);
     if (sukses) {
       sessionStorage.setItem("pin_akses_siswa", pin);
+      Security.resetRateLimit("pin_attempts_siswa");
+      Logger.success("PIN benar, laporan dimuat");
       document.getElementById("modalPinSiswa").remove();
     } else {
-      document.getElementById("pesanErrorPin").classList.remove("hidden");
+      Logger.warn("PIN salah atau data tidak ditemukan");
+      errorMsg.textContent = "PIN Salah atau Data Tidak Ditemukan! (Percobaan " + rateLimitCheck.attemptsUsed + "/" + 5 + ")";
+      errorMsg.classList.remove("hidden");
       btn.innerText = "Buka Laporan";
       btn.disabled = false;
     }
@@ -87,22 +112,58 @@ function keluarAksesSiswa() {
 
 async function muatDataSiswaOnline(pin) {
   const urlScript = window.KONFIG.URL_SCRIPT;
-  if (!urlScript || urlScript.trim() === "") return false;
+  if (!urlScript || urlScript.trim() === "") {
+    Logger.error("URL Script backend tidak dikonfigurasi");
+    return false;
+  }
 
   try {
+    // PIN sudah divalidasi format (4-6 digit), gunakan langsung tanpa sanitasi
+    // Sanitasi tidak perlu untuk PIN numerik saja
     const url = `${urlScript}?pin=${encodeURIComponent(pin)}`;
-    const resp = await fetch(url);
-    const result = await resp.json();
 
-    if (result && result.status !== "error") {
-      dataSiswaAktif = result;
+    // Gunakan Logger.fetchSafe untuk error handling otomatis
+    const result = await Logger.fetchSafe(url);
+
+    if (!result.success) {
+      Logger.error("Gagal mengambil data dari server: " + result.error);
+      return false;
+    }
+
+    const data = result.data;
+
+    // Debug: log response dari backend
+    Logger.info("Backend response structure", {
+      status: data?.status,
+      hasLaporanMingguan: !!data?.laporanMingguan,
+      laporanLength: data?.laporanMingguan?.length || 0,
+      keys: data ? Object.keys(data) : [],
+    });
+
+    // Validasi struktur data: { nama, laporanMingguan, ... }
+    const isValid = data && data.nama && Array.isArray(data.laporanMingguan) && data.laporanMingguan.length > 0;
+
+    if (isValid) {
+      dataSiswaAktif = data;
+      Logger.success("Data siswa berhasil dimuat dari backend");
       tampilkanDataSiswa();
       return true;
     } else {
+      const reason = !data
+        ? "Response kosong"
+        : !data.nama
+          ? "Tidak ada field nama"
+          : !Array.isArray(data.laporanMingguan)
+            ? "laporanMingguan bukan array"
+            : data.laporanMingguan.length === 0
+              ? "Belum ada laporan mingguan"
+              : "Struktur data tidak sesuai";
+
+      Logger.warn("Response tidak valid: " + reason, { receivedData: data });
       return false;
     }
   } catch (err) {
-    console.error("Gagal mengambil data dari server:", err);
+    Logger.error(`Exception saat memuat data: ${err.message}`);
     return false;
   }
 }

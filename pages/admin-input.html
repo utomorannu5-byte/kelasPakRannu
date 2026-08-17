@@ -2,19 +2,53 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- VIEWPORT: Optimized untuk mobile dengan zoom control -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
     <title>Admin Input Data IEP - Khusus Guru</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
     <style>
       body {
         font-family: "Plus Jakarta Sans", sans-serif;
       }
+      /* Mobile-first responsive adjustments */
+      @media (max-width: 640px) {
+        input,
+        select,
+        textarea {
+          font-size: 16px; /* Prevent auto-zoom on iOS */
+        }
+      }
     </style>
+
+    <!-- GOOGLE ANALYTICS -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6T8QGGVLW4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      // Replace G-6T8QGGVLW4 dengan ID Google Analytics Anda
+      // gtag('config', 'G-6T8QGGVLW4');
+    </script>
+
+    <!-- UTILITY SCRIPTS (Logger, Security, Tests) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/darkmode.js"></script>
+    <script src="../js/logger.js"></script>
+    <script src="../js/security.js"></script>
+    <script src="../js/tests.js"></script>
   </head>
-  <body class="bg-slate-100 text-slate-700 antialiased min-h-screen flex flex-col justify-between">
+  <body class="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
     <!-- MODAL PIN KEAMANAN GURU -->
     <div id="modalPin" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
@@ -29,9 +63,12 @@
     </div>
 
     <!-- NAVBAR -->
-    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center">
-      <a href="../index.html" class="font-extrabold text-teal-700 text-lg flex items-center gap-2"> 🔒 Panel Input Guru IEP Pekanan </a>
-      <a href="iep-laporan.html" class="text-xs font-bold text-slate-500 hover:text-teal-600 transition">Lihat Tampilan Orang Tua →</a>
+    <nav class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex justify-between items-center">
+      <a href="../index.html" class="font-extrabold text-teal-700 dark:text-teal-400 text-lg flex items-center gap-2"> 🔒 Panel Input Guru IEP Pekanan </a>
+      <div class="flex items-center gap-4">
+        <button id="darkModeToggle" class="text-xl hover:bg-slate-100 dark:hover:bg-slate-700 p-2 rounded-lg transition" aria-label="Aktifkan dark mode">🌙</button>
+        <a href="iep-laporan.html" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition">Lihat Tampilan Orang Tua →</a>
+      </div>
     </nav>
 
     <!-- MAIN CONTENT -->
