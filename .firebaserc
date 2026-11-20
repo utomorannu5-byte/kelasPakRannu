@@ -1,6 +1,8 @@
 {
   "projects": {
-    "pakrannu": "kelas-pak-rannu-d6e2c"
+    "pakrannu": "kelas-pak-rannu-d6e2c",
+    "default": "kelas-pakrannu",
+    "staging": "kelas-pakrannu"
   },
   "targets": {},
   "etags": {}
