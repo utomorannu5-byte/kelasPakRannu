@@ -48,7 +48,7 @@ function buatDataAwal() {
   return data;
 }
 
-let db = JSON.parse(localStorage.getItem(KUNCI_LOCALSTORAGE)) || buatDataAwal();
+let db = Logger.readFromStorage(KUNCI_LOCALSTORAGE, "", null) || buatDataAwal();
 
 // --- 🔒 SISTEM SESI AKSES GURU/ADMIN ---
 
@@ -247,7 +247,10 @@ async function simpanDataPekanan(e) {
     const { token, ...payloadLokal } = payload;
     db[kunci].laporanMingguan.push(payloadLokal);
 
-    if (!Logger.Logger.saveToStorage(KUNCI_LOCALSTORAGE.split("_")[0], db)) {
+    // Key simpan HARUS sama dengan key baca di baris `let db = ...` di atas.
+    // (Dulu dipanggil sebagai Logger.Logger.saveToStorage -> TypeError, sehingga
+    //  data tidak pernah tersimpan dan POST ke Apps Script ikut tidak jalan.)
+    if (!Logger.saveToStorage(KUNCI_LOCALSTORAGE, db, "")) {
       throw new Error("Gagal menyimpan ke localStorage");
     }
 
@@ -263,7 +266,8 @@ async function simpanDataPekanan(e) {
       });
 
       if (sendResult.success) {
-        Logger.success(`Laporan ${lbl} berhasil disimpan ke server!`);
+        // no-cors: tidak bisa membaca status asli, hanya memastikan request terkirim
+        Logger.success(sendResult.unverified ? `Laporan ${lbl} terkirim ke server (mode no-cors).` : `Laporan ${lbl} berhasil disimpan ke server!`);
       } else {
         Logger.warn(`Laporan ${lbl} disimpan lokal saja. Server error: ${sendResult.error}`);
       }

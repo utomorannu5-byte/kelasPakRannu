@@ -97,15 +97,22 @@
 
       window.kirimBukuPenghubung = function (e) {
         e.preventDefault();
-        const nomorWA = "6281296032171"; // GANTI DENGAN NOMOR WA ASLI
+        const nomorWA = window.KONFIG.NOMOR_WA;
         const nama = document.getElementById("namaSiswa").value;
         const tgl = document.getElementById("tanggal").value;
         const mood = document.getElementById("moodAnak").value;
         const catatan = document.getElementById("catatanHarian").value;
 
-        const pesan = `*📖 BUKU PENGHUBUNG HARIAN*%0A%0A` + `*Nama Siswa:* ${nama}%0A` + `*Tanggal:* ${tgl}%0A` + `*Mood Anak:* ${mood}%0A%0A` + `*Catatan Perkembangan:*%0A${catatan}`;
+        // encodeURIComponent untuk SEMUA isi pesan, supaya karakter &, #, ?, atau
+        // baris baru dari textarea tidak merusak URL wa.me.
+        const pesan =
+          `*📖 BUKU PENGHUBUNG HARIAN*\n\n` +
+          `*Nama Siswa:* ${nama}\n` +
+          `*Tanggal:* ${tgl}\n` +
+          `*Mood Anak:* ${mood}\n\n` +
+          `*Catatan Perkembangan:*\n${catatan}`;
 
-        window.open(`https://wa.me/${nomorWA}?text=${pesan}`, "_blank");
+        window.open(`https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`, "_blank");
         showToast("✅ Pesan siap dikirim via WhatsApp!", "success");
       };
     </script>

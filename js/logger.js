@@ -113,6 +113,14 @@ window.Logger = {
       this.info(`Fetching: ${url}`);
       const response = await fetch(url, options);
 
+      // Request mode "no-cors" (dipakai admin.js untuk POST ke Apps Script)
+      // menghasilkan respons opaque: status 0 dan response.ok selalu false,
+      // padahal request-nya SUDAH terkirim. Jangan perlakukan sebagai error.
+      if (response.type === "opaque") {
+        this.info(`Request terkirim (no-cors, respons opaque, tidak bisa diverifikasi): ${url}`);
+        return { success: true, data: null, unverified: true };
+      }
+
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}: ${response.statusText}`);
       }
@@ -138,8 +146,11 @@ window.Logger = {
         throw new Error("LocalStorage hampir penuh (> 5MB)");
       }
 
-      localStorage.setItem(`${namespace}_${key}`, JSON.stringify(value));
-      this.info(`Data saved to localStorage: ${namespace}_${key}`);
+      // namespace kosong = pakai key apa adanya (tanpa prefix).
+      // Dipakai admin.js supaya key simpan == key baca.
+      const storageKey = namespace ? `${namespace}_${key}` : key;
+      localStorage.setItem(storageKey, JSON.stringify(value));
+      this.info(`Data saved to localStorage: ${storageKey}`);
       return true;
     } catch (err) {
       this.error(`Gagal simpan ke localStorage: ${err.message}`, { key });
@@ -152,7 +163,8 @@ window.Logger = {
    */
   readFromStorage(key, namespace = "APP", defaultValue = null) {
     try {
-      const stored = localStorage.getItem(`${namespace}_${key}`);
+      const storageKey = namespace ? `${namespace}_${key}` : key;
+      const stored = localStorage.getItem(storageKey);
       if (!stored) return defaultValue;
       return JSON.parse(stored);
     } catch (err) {
