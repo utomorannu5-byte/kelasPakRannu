@@ -3,11 +3,24 @@
 Aplikasi web sederhana (vanilla HTML/CSS/JS + Tailwind CDN) untuk kebutuhan kelas inklusi:
 laporan IEP mingguan, modul mata pelajaran, galeri kegiatan, program tahunan, dan buku penghubung.
 
-> ⚠️ **Catatan keamanan:** File ini (dan `firebase.json`, `firestore.rules`) sengaja dimasukkan ke
-> `ignore` pada `firebase.json` agar tidak ikut ter-deploy ke hosting publik. **Jangan pernah
-> menuliskan PIN guru, PIN siswa, atau data pribadi siswa di file yang bisa ter-deploy** —
-> sebelumnya PIN siswa sempat tertulis polos di sini dan berpotensi bisa diakses publik karena
-> `"public": "."` men-deploy seluruh folder proyek.
+## ⚠️ Catatan keamanan (baca dulu)
+
+`firebase.json` memakai `"public": "."`, artinya **seluruh isi folder ini ikut ter-deploy**
+ke hosting publik. Daftar `ignore` hanya mengecualikan file di bawah ini:
+
+- `firebase.json`, `firestore.rules`, `.gitignore`
+- `readme.md`, `README.md`, `AGENTS.md`, `UPGRADE.md`, `DARK_MODE_GUIDE.md`
+- semua file/folder tersembunyi (`**/.*`), dan `node_modules`
+
+Konsekuensi yang harus dipahami:
+
+1. **`js/config.js` ikut ter-deploy** — `PIN_GURU` dan `TOKEN_ADMIN` bisa dibaca siapa pun
+   lewat View Source. Ini memang tidak bisa disembunyikan di web statis; PIN guru hanya
+   gerbang tampilan, **bukan** keamanan sungguhan.
+2. **Rate limiting di `js/security.js` berjalan di browser** — bisa dilewati. Gerbang data
+   yang sesungguhnya ada di backend Google Apps Script (validasi token + PIN per siswa).
+3. **Jangan pernah menulis PIN, token, atau data pribadi siswa** di file yang tidak masuk
+   daftar `ignore` di atas (termasuk di commit Git).
 
 ## Struktur folder
 

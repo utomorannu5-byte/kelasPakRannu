@@ -126,16 +126,16 @@
         cursor: pointer;
       }
 
-      @media (prefers-color-scheme: dark) {
-        .media-frame {
-          background: linear-gradient(135deg, #1e293b, #312e81);
-        }
-        .gallery-photo {
-          background-color: #1e293b;
-        }
-        .lightbox-panel {
-          background: #1f2937;
-        }
+      /* Dark mode pakai class .dark di <html> (sama dengan seluruh app),
+         BUKAN prefers-color-scheme — supaya tombol toggle 🌙 ikut berpengaruh. */
+      .dark .media-frame {
+        background: linear-gradient(135deg, #1e293b, #312e81);
+      }
+      .dark .gallery-photo {
+        background-color: #1e293b;
+      }
+      .dark .lightbox-panel {
+        background: #1f2937;
       }
     </style>
     <script src="../js/config.js"></script>

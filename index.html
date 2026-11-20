@@ -9,12 +9,13 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      // REFACTORED: Menyembunyikan peringatan/warning Tailwind CDN pada console browser
+      // Tailwind config (dark mode via class .dark di <html>)
       tailwind.config = {
         darkMode: "class",
         corePlugins: { preflight: true },
       };
-      console.warn = () => {};
+      // Catatan: jangan pernah menimpa console.warn/error secara global —
+      // itu menutupi peringatan asli (termasuk peringatan Tailwind CDN).
     </script>
 
     <!-- Google Fonts -->

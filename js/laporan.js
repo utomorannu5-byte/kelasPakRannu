@@ -228,6 +228,7 @@ function tampilkanDataSiswa() {
   const pesanChartKosong = document.getElementById("pesanChartKosong");
   const canvasChart = document.getElementById("chartIEP");
 
+  // nama ditulis lewat innerText (aman dari HTML), tidak perlu escape.
   if (namaEl) namaEl.innerText = dataSiswaAktif.nama;
 
   if (selectTgl) selectTgl.innerHTML = "";
@@ -238,7 +239,9 @@ function tampilkanDataSiswa() {
 
     if (selectTgl) {
       dataSiswaAktif.laporanMingguan.forEach((lap, idx) => {
-        selectTgl.innerHTML += `<option value="${idx}">${lap.label || lap.tanggal}</option>`;
+        // label/tanggal juga datang dari backend -> escape sebelum jadi HTML
+        const labelOpsi = Security.escapeHtml(lap.label || lap.tanggal || "");
+        selectTgl.innerHTML += `<option value="${idx}">${labelOpsi}</option>`;
       });
       indexTanggalAktif = dataSiswaAktif.laporanMingguan.length - 1;
       selectTgl.value = indexTanggalAktif;
@@ -307,7 +310,8 @@ function tampilkanLaporanDetail() {
   window.KONFIG.STRUKTUR_PROGRAM.forEach((prog) => {
     const skorList = lap[prog.id] || ["TA", "TA", "TA"];
     const keyCatatan = "catatan" + prog.id.charAt(0).toUpperCase() + prog.id.slice(1);
-    const catatanProg = lap[keyCatatan] || "-";
+    // Escape dulu: catatan berasal dari backend dan bisa berisi karakter HTML.
+    const catatanProg = Security.escapeHtml(lap[keyCatatan] || "-");
 
     let html = `
     <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 md:p-5 space-y-3">
