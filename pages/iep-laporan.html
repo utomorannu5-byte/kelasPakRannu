@@ -47,9 +47,8 @@
     <script src="../js/darkmode.js"></script>
     <script src="../js/logger.js"></script>
     <script src="../js/security.js"></script>
-    <script src="../js/tests.js"></script>
   </head>
-  <body class="bg-amber-50/50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
+  <body class="bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
     <!-- NAVBAR -->
     <nav class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md sticky top-0 z-40 border-b border-amber-100 dark:border-slate-700">
       <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
@@ -115,7 +114,7 @@
         <!-- GRAFIK TREN MINGGUAN (LINE CHART) -->
         <div class="mb-10">
           <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2"><span>📈</span> Tren Perkembangan Antar Minggu</h3>
-          <div class="relative w-full h-72 md:h-80 bg-slate-50/50 rounded-2xl p-4 border border-slate-100">
+          <div class="relative w-full h-72 md:h-80 bg-slate-50 rounded-2xl p-4 border border-slate-100">
             <canvas id="chartIEP" role="img" aria-label="Grafik tren skor evaluasi 4 program per minggu" aria-describedby="wadahProgram"></canvas>
             <!-- Ditampilkan lewat JS saat siswa belum punya laporan sama sekali -->
             <p id="pesanChartKosong" class="hidden absolute inset-0 flex items-center justify-center text-center text-sm text-slate-400 font-medium px-6">Grafik akan muncul otomatis setelah ada laporan mingguan pertama.</p>
@@ -126,7 +125,7 @@
         <div id="wadahProgram" class="space-y-8 mb-8"></div>
 
         <!-- CATATAN UMUM -->
-        <div class="bg-amber-50/70 border border-amber-200/60 rounded-2xl p-5">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
           <h4 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-2"><span>💬</span> Catatan Umum Pekanan:</h4>
           <p id="catatanTeks" class="text-slate-700 text-sm leading-relaxed font-medium">-</p>
         </div>
@@ -141,7 +140,6 @@
     </footer>
 
     <!-- FILE JS TERPISAH -->
-    <script src="../js/config.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/laporan.js"></script>
   </body>

@@ -78,30 +78,52 @@ window.KONFIG = {
     prog4: "#CC79A7", // ungu kemerahan
   },
 
-  // Struktur 4 program tahunan + indikator per program
+  // Struktur 4 program tahunan + indikator per program.
+  // SUMBER TUNGGAL: dipakai admin.js (form input), laporan.js (tampilan orang tua),
+  // dan program-tahunan.html (kartu deskripsi). Ubah di sini saja.
   STRUKTUR_PROGRAM: [
     {
       id: "prog1",
       judul: "1. Program Literasi Keuangan",
+      namaPendek: "Literasi Keuangan",
       icon: "🪙",
+      warna: "emerald",
+      deskripsi:
+        "Pembelajaran fungsional untuk mengenal mata uang Rupiah, membedakan nominal, simulasi transaksi jual-beli sederhana, dan konsep kembalian uang.",
+      target: "Kemandirian Transaksi",
       indikator: ["Mengenal fungsi uang", "Mengenal pecahan uang (1k, 2k, 5k, 10k)", "Mengenal pecahan uang (10k, 20k, 50k, 100k)"],
     },
     {
       id: "prog2",
       judul: "2. Program Budidaya Kangkung & Lele",
+      namaPendek: "Budidaya Kangkung & Lele",
       icon: "🐟",
+      warna: "emerald",
+      deskripsi:
+        "Kegiatan vokasional berbasis alam: menanam kangkung (hidroponik/tanah), memberi makan ikan lele, merawat, hingga menikmati hasil panen.",
+      target: "Keterampilan Vokasional",
       indikator: ["Mengenal fungsi alat", "Menyiram & merawat kangkung", "Memberi pakan lele"],
     },
     {
       id: "prog3",
       judul: "3. Program Tata Boga",
+      namaPendek: "Keterampilan Tata Boga",
       icon: "🍳",
+      warna: "purple",
+      deskripsi:
+        "Mengembangkan keterampilan praktis pengolahan makanan, mulai dari pengenalan bahan dan resep dasar, serta memberikan pengalaman dalam proses memasak.",
+      target: "Keterampilan Dasar, Pengembangan Skill dan Motorik",
       indikator: ["Persiapan & Orientasi Bahan", "Pengolahan & Eksekusi Teknik Memasak", "Pengemasan & Kebersihan Area Kerja"],
     },
     {
       id: "prog4",
       judul: "4. Program Halaqah Jumat",
+      namaPendek: "Halaqah Jumat",
       icon: "🕌",
+      warna: "purple",
+      deskripsi:
+        "Pembinaan karakter dan spiritual melalui kegiatan halaqah Jumat: pengenalan huruf hijaiyah, hafalan doa pendek, serta pembiasaan duduk tenang dan menyimak.",
+      target: "Karakter & Spiritual",
       indikator: ["Mengenal huruf hijaiyah", "Duduk tenang & menyimak", "Hafalan doa/surah pendek"],
     },
   ],

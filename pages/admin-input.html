@@ -46,7 +46,6 @@
     <script src="../js/darkmode.js"></script>
     <script src="../js/logger.js"></script>
     <script src="../js/security.js"></script>
-    <script src="../js/tests.js"></script>
   </head>
   <body class="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 antialiased min-h-screen flex flex-col justify-between">
     <!-- MODAL PIN KEAMANAN GURU -->
@@ -56,7 +55,8 @@
         <h2 class="text-xl font-bold text-slate-800">Akses Khusus Guru</h2>
         <p class="text-xs text-slate-500 mb-6 mt-1">Masukkan PIN untuk menginput IEP siswa</p>
         <form onsubmit="verifikasiPin(event)">
-          <input type="password" id="inputPin" placeholder="Masukkan PIN" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-200 rounded-xl mb-4 focus:border-teal-600 outline-none" required autofocus />
+          <input type="password" id="inputPin" placeholder="Masukkan PIN" class="w-full text-center text-xl font-bold p-3 border-2 border-slate-200 rounded-xl mb-4 focus:border-teal-600 outline-none" required autofocus autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" aria-describedby="pinHelp" />
+          <span id="pinHelp" class="sr-only">Masukkan 4-6 digit PIN numerik</span>
           <button type="submit" class="w-full bg-teal-600 text-white font-bold py-3 rounded-xl hover:bg-teal-700 transition">Buka Form Input</button>
         </form>
       </div>
@@ -111,7 +111,6 @@
     </footer>
 
     <!-- FILE JS TERPISAH -->
-    <script src="../js/config.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/admin.js"></script>
   </body>

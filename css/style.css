@@ -11,7 +11,7 @@
   font-size: 1em;
   font-weight: 400;
   line-height: 1.5em;
-  color: #452c2c;
+  color: #374151;
 }
 
 .go-corner {
@@ -72,7 +72,7 @@
 
 .card:hover .small-desc {
   transition: all 0.5s ease-out;
-  color: rgba(255, 255, 255, 0.8);
+  color: #ffffff;
 }
 
 .card:hover .card-title {
@@ -120,7 +120,7 @@
 
 .content-box .card-title {
   display: inline-block;
-  color: white;
+  color: #ffffff;
   font-size: 25px;
   font-weight: 900;
   transition: all 0.5s ease-in-out;
@@ -135,7 +135,7 @@
   margin-top: 10px;
   font-size: 12px;
   font-weight: 700;
-  color: #f2f2f2;
+  color: #ffffff;
   transition: all 0.5s ease-in-out;
   transform: translate3d(0px, 0px, 30px);
 }
@@ -151,7 +151,7 @@
   font-weight: 900;
   font-size: 9px;
   text-transform: uppercase;
-  color: rgb(7, 185, 255);
+  color: #0d9488;
   /* border-radius: 5px; */
   background: white;
   padding: 0.5rem 0.7rem;
@@ -247,7 +247,7 @@
 
 /* Dark Mode - Card Description */
 .dark .small-desc {
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 /* Dark Mode - Main Card Styles */
@@ -278,7 +278,7 @@
 }
 
 .dark .content-box .card-content {
-  color: #e0f2fe;
+  color: #f0f9ff;
 }
 
 .dark .content-box .see-more {
@@ -299,7 +299,7 @@
 
 .dark .date-box .month,
 .dark .date-box .date {
-  color: #0ea5e9;
+  color: #5eead4;
 }
 
 /* Dark Mode - Toast Notifications */

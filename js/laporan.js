@@ -44,7 +44,12 @@ function tampilkanModalPin() {
             class="w-full px-4 py-3 border border-slate-300 rounded-xl text-center text-lg font-bold tracking-widest text-slate-800 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none"
             required
             autofocus
+            autocomplete="one-time-code"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            aria-describedby="pinHelpSiswa"
           />
+          <span id="pinHelpSiswa" class="sr-only">Masukkan 4-6 digit PIN numerik</span>
           <p id="pesanErrorPin" class="text-xs text-red-500 font-medium hidden">PIN Salah atau Data Tidak Ditemukan!</p>
           <button
             type="submit"
