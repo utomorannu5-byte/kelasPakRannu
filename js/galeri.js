@@ -68,15 +68,15 @@ const galeriData = [
     ],
   },
   {
-    id: "budidaya",
-    label: "🐟 Budidaya & Tani",
+    id: "TIK",
+    label: "� TIK",
     items: [
       {
         type: "video",
-        title: "Memberi Pakan Lele",
+        title: "UAS Digital",
         badge: "🎥 Video Pendek",
         description: "Latihan fokus dan keteraturan jadwal memberi pakan.",
-        src: "https://www.youtube.com/embed/aPBSmZ4Dc4U",
+        src: "https://www.youtube.com/embed/UNs0i41GLgk?si=aZH8_ux3Sm7CIkSL",
       },
     ],
   },
